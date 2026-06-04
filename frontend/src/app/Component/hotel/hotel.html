@@ -1,0 +1,37 @@
+<div class="container">
+
+  <!-- 🔍 Search -->
+  <div class="search-container">
+    <input 
+      type="text" 
+      placeholder="Search hotels..." 
+      [(ngModel)]="searchText"
+    />
+  </div>
+
+  <!-- 🏨 Cards -->
+  <div class="card-container">
+
+    <ng-container *ngIf="hotels$ | async as hotels">
+
+      <div class="card" *ngFor="let hotel of filteredHotels(hotels)" (click)="goToDetails(hotel.hotelId)">
+
+        <img [src]="hotel.imageUrl" />
+
+        <div class="card-body">
+          <h3>{{ hotel.name }}</h3>
+          <p>{{ hotel.location }}</p>
+
+          <div class="card-footer">
+            <span class="price">₹{{ hotel.price }}</span>
+            <span class="rating">⭐ {{ hotel.rating }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>

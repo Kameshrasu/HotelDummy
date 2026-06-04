@@ -1,0 +1,41 @@
+<div class="profile-wrapper">
+  <div class="profile-card" *ngIf="user; else noUser">
+    
+    <div class="profile-header">
+      <div class="avatar-circle">
+        <img src="https://ui-avatars.com/api/?name={{user.name}}&background=ff385c&color=fff" alt="User Avatar">
+      </div>
+      <h2>{{ user.name }}</h2>
+      <span class="user-badge">Member</span>
+    </div>
+
+    <div class="profile-body">
+      <div class="info-row">
+        <label>Full Name</label>
+        <p>{{ user.name }}</p>
+      </div>
+
+      <div class="info-row">
+        <label>Email Address</label>
+        <p>{{ user.email }}</p>
+      </div>
+
+      <div class="info-row">
+        <label>Account ID</label>
+        <p class="id-text">#{{ user.userId }}</p>
+      </div>
+    </div>
+
+    <div class="profile-footer">
+      <button class="edit-btn">Edit Profile</button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <ng-template #noUser>
+    <div class="no-data">
+      <p>No user profile found. Please log in.</p>
+      <button routerLink="/login">Go to Login</button>
+    </div>
+  </ng-template>
+</div>

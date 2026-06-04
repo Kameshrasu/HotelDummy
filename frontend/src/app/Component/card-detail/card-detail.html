@@ -1,0 +1,89 @@
+<ng-container *ngIf="hotel$ | async as hotel">
+
+  <div class="container">
+
+    <!-- 🖼️ IMAGE GRID -->
+    <div class="image-grid">
+      <img class="main-img" [src]="hotel.images[0]" />
+
+      <div class="side-imgs">
+        <img *ngFor="let img of hotel.images.slice(1,5)" [src]="img" />
+      </div>
+    </div>
+
+    <!-- 🏨 HOTEL INFO -->
+    <div class="header">
+      <h1>{{ hotel.name }}</h1>
+      <p class="location">
+        {{ hotel.location }} • ⭐ {{ hotel.rating || 0 }}
+      </p>
+    </div>
+
+    <!-- 📄 DESCRIPTION -->
+    <p class="desc">{{ hotel.description }}</p>
+
+    <div class="content">
+
+      <!-- 🛏️ ROOMS SECTION -->
+      <div class="rooms">
+        <h2>Choose a Room</h2>
+
+        <div 
+          class="room-card"
+          *ngFor="let room of hotel.rooms"
+          [class.selected]="selectedRoomId === room.roomId"
+          (click)="selectRoom(room.roomId)"
+        >
+          <div class="room-info">
+            <h3>{{ room.roomType }}</h3>
+            <p>Capacity: {{ room.capacity }}</p>
+            <p>Total Rooms: {{ room.totalRooms }}</p>
+
+          </div>
+
+          <div class="price">
+            ₹ {{ room.price }}
+          </div>
+        </div>
+      </div>
+
+<div class="booking-box">
+  <h3>Book Your Stay</h3>
+
+  <label>Check-in</label>
+  <input type="date" [(ngModel)]="checkInDate" (change)="fetchAvailability()" />
+
+  <label>Check-out</label>
+  <input type="date" [(ngModel)]="checkOutDate" (change)="fetchAvailability()" />
+
+  <label>Number of Rooms</label>
+  <input type="number" [(ngModel)]="roomsRequested" min="1" (change)="fetchAvailability()" />
+
+  <p *ngIf="availabilityMessage" [style.color]="isAvailable ? 'green' : 'red'">
+    {{ availabilityMessage }}
+  </p>
+
+  <button (click)="bookHotel(hotel)" [disabled]="!isAvailable">
+    {{ isAvailable ? 'Reserve' : 'Unavailable' }}
+  </button>
+</div>
+
+    </div>
+
+    <!-- ⭐ REVIEWS -->
+    <div class="reviews-section">
+      <h2>Reviews</h2>
+
+      <div *ngFor="let review of hotel.reviews" class="review-card">
+        <div class="review-header">
+          <span class="user">{{ review.userName }}</span>
+          <span class="rating">⭐ {{ review.rating }}</span>
+        </div>
+
+        <p class="comment">{{ review.comment }}</p>
+      </div>
+    </div>
+
+  </div>
+
+</ng-container>

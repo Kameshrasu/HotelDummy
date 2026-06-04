@@ -1,0 +1,183 @@
+@if (isUploading) {
+  <div class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Processing data structures & uploading media assets... Please wait.</p>
+  </div>
+}
+
+<div class="admin-wrapper">
+  <div class="container">
+    
+    <header class="page-header">
+      <div>
+        <h1>Property Management</h1>
+        <p>Register new hotels, upload galleries, and configure room inventory.</p>
+      </div>
+      <div class="status-badge" [class.active]="createdHotelId">
+        {{ createdHotelId ? 'Hotel ID: ' + createdHotelId : 'Draft Mode' }}
+      </div>
+    </header>
+
+    <nav class="stepper">
+      <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+        <span class="step-number">1</span>
+        <span class="step-label">General Info</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+        <span class="step-number">2</span>
+        <span class="step-label">Image Gallery</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+        <span class="step-number">3</span>
+        <span class="step-label">Room Setup</span>
+      </div>
+    </nav>
+
+    @if (currentStep === 1) {
+    <div class="card shadow-sm fade-in">
+      <form [formGroup]="hotelForm" (ngSubmit)="saveHotel()">
+        <div class="card-header">
+          <h2>Basic Information</h2>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Hotel Name</label>
+            <input type="text" formControlName="name" placeholder="Enter formal hotel name" />
+          </div>
+          <div class="form-group">
+            <label>City/Location</label>
+            <input type="text" formControlName="location" placeholder="e.g. New York, USA" />
+          </div>
+          <div class="form-group">
+            <label>Base Starting Price ($)</label>
+            <input type="number" formControlName="basePrice" placeholder="0.00" />
+          </div>
+          <div class="form-group full-width">
+            <label>Full Physical Address</label>
+            <input type="text" formControlName="address" placeholder="Street, Building, Landmark" />
+          </div>
+          <div class="form-group full-width">
+            <label>Property Description</label>
+            <textarea formControlName="description" rows="5" placeholder="Describe the property highlights..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-emerald" [disabled]="hotelForm.invalid">
+            Save & Continue
+          </button>
+        </div>
+      </form>
+    </div>
+    }
+
+    @if (currentStep === 2) {
+    <div class="card shadow-sm fade-in">
+      <div class="card-header">
+        <h2>Property Gallery</h2>
+        <p>Upload high-resolution images. Select one as the primary thumbnail.</p>
+      </div>
+      
+      <div class="upload-zone" (click)="fileInput.click()">
+        <p>Click to browse assets or drag and drop images here</p>
+        <span>(PNG, JPG up to 10MB)</span>
+        <input #fileInput type="file" hidden multiple (change)="onFileSelected($event)" accept="image/*" />
+      </div>
+
+      @if (imagePreviews.length > 0) {
+      <div class="image-grid">
+        @for (img of imagePreviews; track $index) {
+        <div class="image-card" [class.is-primary]="$index === primaryIndex">
+          <img [src]="img.url" />
+          <div class="image-overlay">
+            <button class="btn btn-emerald btn-small" type="button" (click)="setPrimary($index)">
+              Set Primary
+            </button>
+            <button class="btn btn-outline btn-small remove-btn" type="button" (click)="removeImage($index)">
+              Remove
+            </button>
+          </div>
+          @if ($index === primaryIndex) {
+            <span class="primary-label">Primary Image</span>
+          }
+        </div>
+        }
+      </div>
+      }
+
+      <div class="form-actions">
+        <button class="btn btn-outline" type="button" (click)="currentStep = 1">Back</button>
+        <button class="btn btn-emerald" type="button" [disabled]="selectedFiles.length === 0" (click)="uploadGallery()">
+          Upload Gallery
+        </button>
+      </div>
+    </div>
+    }
+
+    @if (currentStep === 3) {
+    <div class="card shadow-sm fade-in">
+      <div class="card-header">
+        <h2>Inventory Configuration</h2>
+      </div>
+      
+      <form [formGroup]="roomForm" (ngSubmit)="addRoom()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Room Variant / Type</label>
+            <input type="text" formControlName="roomType" placeholder="e.g. Deluxe Suite" />
+          </div>
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" formControlName="price" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Capacity (Guests)</label>
+            <input type="number" formControlName="capacity" />
+          </div>
+          <div class="form-group">
+            <label>Total Available Rooms</label>
+            <input type="number" formControlName="totalRooms" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-emerald" [disabled]="roomForm.invalid">
+            Add Room Type
+          </button>
+        </div>
+      </form>
+
+      @if (addedRooms.length > 0) {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Room Type</th>
+              <th>Price</th>
+              <th>Capacity</th>
+              <th>Total Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (room of addedRooms; track room) {
+            <tr>
+              <td><strong>{{ room.roomType }}</strong></td>
+              <td>${{ room.price }}</td>
+              <td>{{ room.capacity }} Guests</td>
+              <td>{{ room.totalRooms }} Units</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+
+      <div class="form-actions">
+        <button class="btn btn-outline" type="button" (click)="currentStep = 2">Back</button>
+        <button class="btn btn-emerald" type="button" (click)="finish()">Complete Setup</button>
+      </div>
+    </div>
+    }
+
+  </div>
+</div>

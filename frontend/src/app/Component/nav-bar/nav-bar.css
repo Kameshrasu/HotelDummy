@@ -1,0 +1,92 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 80px; /* Slightly tighter padding */
+  background-color: #fff;
+  border-bottom: 1px solid #ebebeb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo Section */
+.logo-container {
+  display: flex;
+  align-items: center;
+  color: #ff385c;
+  cursor: pointer;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Center Menu */
+.nav-menu {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #717171;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent; /* Prevents layout jump */
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover, .active-link {
+  color: #222;
+  border-bottom: 2px solid #222;
+}
+
+/* Right User Section */
+.user-section {
+  display: flex;
+  align-items: center;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #ddd;
+  padding: 5px 5px 5px 12px;
+  border-radius: 30px;
+  cursor: pointer;
+  text-decoration: none; /* Removes link underline */
+  color: #222;
+  transition: box-shadow 0.2s;
+}
+
+.user-menu:hover {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+}
+
+.profile-icon {
+  color: #717171;
+  display: flex;
+  align-items: center;
+}
+
+.profile-icon .material-icons {
+  font-size: 32px;
+}
+
+.menu-icon {
+  color: #222;
+  font-size: 20px;
+}
+
+/* Optional: style when the user profile is the active route */
+.active-user {
+  border-color: #222;
+  background-color: #f7f7f7;
+}
